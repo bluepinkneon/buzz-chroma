@@ -78,6 +78,8 @@ export function mapRoles({surfaces:s, inks:i, borders:b, signals:g, categorical:
   put(g.success.border, "border-success-subtle");
   put(q.purpleIcon, "icon-categorical-purple");
   put(q.purpleIconOwn, "icon-categorical-purple-own");
+  put(q.purpleFill, "surface-categorical-purple");
+  put(q.purpleText, "text-categorical-purple");
   return out;
 }
 

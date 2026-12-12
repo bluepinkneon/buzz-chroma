@@ -3977,6 +3977,18 @@
     },
     {
       "foreground": "--icon-categorical-purple",
+      "background": "--surface-categorical-purple",
+      "target": "nontext",
+      "context": "Buzz 1.0.17 Search chat result glyph"
+    },
+    {
+      "foreground": "--text-categorical-purple",
+      "background": "--surface-categorical-purple",
+      "target": "body",
+      "context": "Buzz 1.0.17 merged GitHub badge"
+    },
+    {
+      "foreground": "--icon-categorical-purple",
       "background": "--surface-panel",
       "target": "nontext",
       "context": "installed 0.7.9 categorical merged-PR icon stays purple on ordinary and own-message contexts"

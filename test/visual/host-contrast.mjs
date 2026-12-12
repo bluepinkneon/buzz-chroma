@@ -31,6 +31,8 @@ const rules = [
   hostRule(sheets, ".sheet", "--surface-message-raised"),
   hostRule(toasts, ".buzz-toast-actions", "--affordance-toast"),
   hostRule(search, ".search-peek-keys", "--surface-inset-subtle"),
+  hostRule(search, '&[data-tone="chat"]', "--surface-categorical-purple")
+    .replace('&[data-tone="chat"]', ".search-category"),
 ];
 const fixture = `<!doctype html><style>
 ${tokens}
@@ -46,6 +48,8 @@ html { background: var(--bg-app); color: var(--text-standard); }
 .received .reaction { background: var(--affordance-reaction-self); color: var(--text-reaction-self); }
 .own .reaction { background: var(--affordance-reaction-self-own); color: var(--text-reaction-self-own); }
 .search-peek-keys { color: var(--text-subtle); }
+.search-category { background: var(--peek-fill); color: var(--peek-ink); }
+.merged { background: var(--surface-categorical-purple); color: var(--text-categorical-purple); }
 .toast { background: var(--interaction-fill); color: var(--text-standard); }
 .toast:hover { background: var(--interaction-hover); }
 .toast:active { background: var(--interaction-pressed); }
@@ -61,6 +65,8 @@ html[data-keyboard-navigation] .legacy:focus-visible { outline: 2px solid var(--
   <div class="own">Sent <span class="reaction">2</span></div>
 </div>
 <footer class="search-peek-keys">Search shortcuts</footer>
+<span class="search-category" aria-label="Chat category">◆</span>
+<span class="merged">Merged</span>
 <div class="buzz-toast-actions"><button class="toast">Retry</button></div>
 <section class="local"><button class="legacy">Scoped control</button></section>
 <div class="preview" data-accent="magenta" data-color-mode="light">Accent preview</div>`;
@@ -118,13 +124,14 @@ for (const [name, engine] of [["WebKit", webkit], ["Chromium", chromium]]) {
         window.unloadFixture = () => cleanups.reverse().forEach(fn => fn?.());
       }, { bundle, host, appearance });
 
-      const check = async (selector, state = "resting") => {
+      const check = async (selector, state = "resting", minimum = 4.5) => {
         const { ink, fill } = await page.locator(selector).evaluate(sample);
         const ratio = measure(ink, fill).wcag;
-        assert(ratio >= 4.5, `${name} ${host}/${appearance} ${selector} ${state}: ${ratio.toFixed(2)}:1`);
+        assert(ratio >= minimum, `${name} ${host}/${appearance} ${selector} ${state}: ${ratio.toFixed(2)}:1`);
       };
       for (const selector of ["[data-sidebar-card]", ".received", ".received a", ".received .reaction",
-        ".own", ".own .reaction", ".search-peek-keys", ".toast", ".legacy"]) await check(selector);
+        ".own", ".own .reaction", ".search-peek-keys", ".merged", ".toast", ".legacy"]) await check(selector);
+      await check(".search-category", "resting", 3);
       await page.locator(".received").hover();
       await check(".received a", "hover");
       const toast = page.locator(".toast");

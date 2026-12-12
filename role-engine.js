@@ -152,11 +152,19 @@ export function createRoleEngine(originalColors={}) {
     add(borders,"standard",0,genericNames,0,0,1.5,appearance,neutralGround&&!mono?0:.08);
     add(borders,"prominent",0,genericNames,30,30,3,appearance,.14);
     add(borders,"focus",1,genericNames,60,45,3,appearance,.18);
-    // Merged GitHub state stays categorical purple, including own messages;
-    // it must not inherit the user's primary/link hue.
-    for(const [name,names] of [["purpleIcon",genericNames],["purpleIconOwn",ownBackgroundNames]]) {
-      const solved=solveInk(307,.4,backgrounds(names),{preferred:45,minLc:45,minWcag:3,polarity:appearance});
-      categorical[name]=solved.hex;checks["categorical."+name]={...solved,backgroundNames:names};
+    // Search tiles pair this fill with the same icon used on ordinary
+    // messages. The chip, icon and ink all follow the effective appearance.
+    const purpleHue = 307;
+    const purpleFill = oklchHex(isDark ? 0.255 : 0.955, isDark ? 0.068 : 0.03, purpleHue);
+    categorical.purpleFill = purpleFill;
+    const purpleBackgrounds = [...backgrounds(genericNames),purpleFill];
+    for(const [name,pairBackgrounds,minLc,minWcag] of [
+      ["purpleIcon",purpleBackgrounds,45,3],
+      ["purpleIconOwn",backgrounds(ownBackgroundNames),45,3],
+      ["purpleText",purpleBackgrounds,60,4.5],
+    ]) {
+      const solved=solveInk(purpleHue,.4,pairBackgrounds,{preferred:minLc,minLc,minWcag,polarity:appearance});
+      categorical[name]=solved.hex;checks["categorical."+name]={...solved,backgrounds:pairBackgrounds};
     }
     // Colored alerts are an explicit exception to decorative monochrome.
     for(const [name,anchor] of Object.entries(signalAnchors)) {
