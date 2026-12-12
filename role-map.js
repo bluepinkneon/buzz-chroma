@@ -83,12 +83,23 @@ export function mapRoles({surfaces:s, inks:i, borders:b, signals:g, categorical:
 
 export function roleCss(roles, appearance, mode, scoped) {
   const outsidePreview=':not(:where(:root[data-bluepinkneon] [data-accent],:root[data-bluepinkneon] [data-accent] *))';
-  const paint=(selector,values,polarity)=>`${selector}{color-scheme:${polarity};${Object.entries(values).map(([k,v])=>`${k}:${v}!important;`).join("")}`+
+  const paint=(selector,values,polarity,localAliases="")=>`${selector}{color-scheme:${polarity};${Object.entries(values).map(([k,v])=>`${k}:${v}!important;`).join("")}`+
     ["subtle","subtle-hover","subtle-pressed"].map(name=>`--chroma-${name}:${values[`--affordance-${name}`]}!important;`).join("")+
     // The source snapshot has generic names too. Keep Buzz's legacy aliases
     // connected to semantic roles, rather than the raw source ramp.
-    '--primary:var(--affordance-prominent)!important;--border:var(--border-standard)!important;--danger:var(--text-danger)!important;}\n';
+    '--primary:var(--affordance-prominent)!important;--border:var(--border-standard)!important;--danger:var(--text-danger)!important;'+localAliases+'}\n';
   let css=paint(':root[data-bluepinkneon]',roles,appearance);
+  // Legacy controls inherit these aliases already resolved at the root.
+  // Rebind them where Buzz explicitly asks for a local light or dark palette.
+  const localAliases = {
+    surface: "surface-panel",
+    "surface-hover": "affordance-subtle-hover",
+    "surface-accent": "affordance-selected",
+    accent: "text-standard",
+    "text-muted": "text-subtle",
+    focus: "border-focus",
+  };
+  const aliasCss = Object.entries(localAliases).map(([alias,role])=>`--${alias}:var(--${role});`).join("");
   // Media and popovers deliberately create opposite-polarity islands. Match
   // their requested mode instead of flattening all islands to the root mode.
   // Buzz appearance swatches deliberately preview other accents: leave those
@@ -96,7 +107,7 @@ export function roleCss(roles, appearance, mode, scoped) {
   if(scoped)for(const polarity of ["dark","light"]) {
     const opposite=polarity==="dark"?"light":"dark";
     const selector=`:root[data-bluepinkneon] :is(.${polarity}:not([data-color-mode="${opposite}"]),[data-color-mode="${polarity}"])${outsidePreview}`;
-    css+=paint(selector,scoped[polarity],polarity);
+    css+=paint(selector,scoped[polarity],polarity,aliasCss);
   }
   return css +
     // Raised composers rebind these roles locally in Buzz. Keep their local

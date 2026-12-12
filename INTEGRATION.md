@@ -57,6 +57,15 @@ over a fixed black canvas. Buzz’s accent-preview subtrees keep their native
 preview colors. Ordinary component-local role aliases are not flattened.
 Raised composer controls retain their local context and take their three
 interaction tones from the nearest generated light/dark palette.
+Legacy control fills, text, and keyboard focus also resolve in the nearest
+explicit appearance scope. Otherwise CSS inherits those aliases after they
+have already taken a value from the root palette.
+
+Run `npm run test:host -- /path/to/buzz-app` after building Colors, using a
+Buzz 1.0.17 checkout with its Playwright browsers installed. The WebKit and
+Chromium fixture uses Buzz's own styles for sidebar cards, thread sheets,
+Search insets and toast actions. It also checks selected reactions, scoped
+keyboard focus, accent previews, and the return to Buzz Default.
 
 Dark prominent fills are bright with dark ink; light prominent fills are dark
 with light ink. The same inverse ink serves badges and incoming-call labels.
