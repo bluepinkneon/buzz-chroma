@@ -4,6 +4,26 @@ import {host,find,variables} from './host.mjs';
 import {hexOklch,wcag} from '../role-engine.js';
 import {parse,over,measure} from './measure.mjs';
 
+test('compiled sidebar card fills follow the Colors appearance and keep their text readable',()=>{
+  for(const appearance of ['light','dark']) {
+    const h=host();
+    h.mode(appearance==='light'?'dark':'light');
+    const app=h.boot(),api=app.services.get('chroma');
+    const live=api.setLook({preset:'blue-pink-neon',appearance});
+    const roles=api.generateTheme(api.getLook());
+    const fill=roles['--surface-sheet-card'];
+    const paint=h.css().match(/:root\[data-bluepinkneon\]\{color-scheme:[^}]+\}/)[0];
+    assert(paint.includes(`--surface-sheet-card:${fill}!important;`));
+    assert.notEqual(fill,roles['--surface-panel']);
+    assert.notEqual(fill,roles['--affordance-sidebar-hover']);
+    for(const [ink,minApca] of [['--text-standard',75],['--text-navigation',75],['--text-subtle',60],['--text-metadata',50]]) {
+      const actual=measure(parse(roles[ink]),parse(fill));
+      assert(actual.wcag>=4.5&&actual.apcaAbs>=minApca,`${appearance} ${ink}: ${JSON.stringify(actual)}`);
+    }
+    live.dispose();app.dispose();
+  }
+});
+
 test('compiled presence and activity roles retain semantic families through rotation and neutral choices',()=>{
   const h=host(),app=h.boot(),api=app.services.get('chroma'),base=api.getLook();
   let states=0,tints=0;

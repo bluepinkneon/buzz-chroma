@@ -5,6 +5,7 @@ export function mapRoles({surfaces:s, inks:i, borders:b, signals:g, categorical:
   const put = (value, names) => names.split(" ").forEach(name => { out[`--${name}`] = value; });
   put(s.base, "bg-app surface-base bg-glass-primary");
   put(s.panel, "surface-panel surface-composer bg-panel surface-message");
+  put(s.sheetCard, "surface-sheet-card");
   put(s.popover, "surface-popover surface-elevated-glass bg-float bg-glass-secondary affordance-navigation-quiet");
   put(s.inset, "surface-inset");
   put(s.hover, "bg-glass-primary-hover bg-glass-secondary-hover affordance-subtle affordance-backdrop-hover affordance-row-hover affordance-chrome affordance-panel-hover affordance-floating-control affordance-reaction surface-message-hover");

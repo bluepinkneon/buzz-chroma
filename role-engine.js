@@ -107,12 +107,12 @@ export function createRoleEngine(originalColors={}) {
     // Generic surfaces use the related shadow family in color mode. All
     // decorative roles collapse to the chosen h or C=0 in monochrome mode.
     const S=isDark?{
-      base:[.135,.08],panel:[.20,.10],popover:[.20,.10],inset:[.09,.06],
+      base:[.135,.08],panel:[.20,.10],sheetCard:[.2175,.10],popover:[.20,.10],inset:[.09,.06],
       hover:[.235,.10],pressed:[.305,.10],selected:[.27,.10],own:[.235,.10],
       ownHover:[.27,.10],highlight:[.305,.10],ownHighlight:[.34,.10],controlSelected:[.34,.10],
       prominent:[.86,.18],prominentHover:[.90,.18],prominentPressed:[.94,.18],
     }:{
-      base:[.995,.008],panel:[.985,.012],popover:[.985,.012],inset:[1,0],
+      base:[.995,.008],panel:[.985,.012],sheetCard:[.9675,.020],popover:[.985,.012],inset:[1,0],
       hover:[.95,.028],pressed:[.88,.040],selected:[.915,.036],own:[.95,.028],
       ownHover:[.915,.036],highlight:[.88,.040],ownHighlight:[.845,.045],controlSelected:[.845,.045],
       prominent:[.47,.18],prominentHover:[.43,.18],prominentPressed:[.39,.18],
@@ -124,7 +124,7 @@ export function createRoleEngine(originalColors={}) {
       if(neutralGround&&!mono&&!primaryNames.has(name)&&!ownNames.has(name))return [name,oklchHex(L,0,0)];
       return [name,color(index,L,C,primaryNames.has(name)||ownNames.has(name)?0:surfaceOffset)];
     }));
-    const genericNames=["base","panel","popover","inset","hover","pressed","selected","highlight","controlSelected","ownHighlight"];
+    const genericNames=["base","panel","sheetCard","popover","inset","hover","pressed","selected","highlight","controlSelected","ownHighlight"];
     const ownBackgroundNames=["own","ownHover","ownHighlight"];
     const prominentNames=["prominent","prominentHover","prominentPressed"];
     const backgrounds=names=>names.map(name=>surfaces[name]);
