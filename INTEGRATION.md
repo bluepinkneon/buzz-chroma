@@ -21,9 +21,11 @@ opened in the installed application.
 | Source ramps on Colors | Twelve source shades per family; UI inks and fills are separately solved |
 | ANSI exports on Colors | Sixteen exported console colors; not the terminal’s ANSI configuration |
 
-Buzz desktop 1.0.17 uses `--surface-sheet-card` for workspace sidebar cards.
-Colors generates that fill between the panel and hover colors and includes it
-when solving for text contrast in both appearances.
+Colors supplies the surface roles Buzz desktop 1.0.17 uses for sidebar cards,
+received bubbles and their hover state in thread sheets, toast actions, and
+inset areas in search and working docs. Selected reaction counts also use
+inks paired with their fills. These colors follow the generated appearance
+when Colors and Buzz use different light/dark modes.
 
 The pinned terminal
 [`appearance.ts`](https://github.com/block/buzz-app/blob/b1e1cd82dd32e909aeb366fc587f0a50be1c2161/src/bundled/terminal/appearance.ts)

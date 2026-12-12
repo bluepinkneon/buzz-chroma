@@ -24,6 +24,38 @@ test('compiled sidebar card fills follow the Colors appearance and keep their te
   }
 });
 
+test('thread bubbles, reaction counts, toast actions and search insets use the active Colors appearance',()=>{
+  for(const appearance of ['light','dark']) {
+    const h=host();
+    h.mode(appearance==='light'?'dark':'light');
+    const app=h.boot(),api=app.services.get('chroma');
+    const live=api.setLook({preset:'ezio-auditore',appearance});
+    const roles=api.generateTheme(api.getLook());
+    const paint=h.css().match(/:root\[data-bluepinkneon\]\{color-scheme:[^}]+\}/)[0];
+    const pairs=[
+      ['--surface-message-raised',['--text-standard','--text-message-link','--text-metadata']],
+      ['--surface-message-raised-hover',['--text-standard','--text-message-link','--text-metadata']],
+      ['--affordance-toast',['--text-standard']],
+      ['--affordance-toast-hover',['--text-standard']],
+      ['--affordance-toast-pressed',['--text-standard']],
+      ['--surface-inset-subtle',['--text-standard','--text-subtle','--text-metadata']],
+      ['--affordance-reaction-self',['--text-reaction-self']],
+      ['--affordance-reaction-self-own',['--text-reaction-self-own']],
+    ];
+    for(const [surface,inks] of pairs) {
+      assert(paint.includes(`${surface}:${roles[surface]}!important;`));
+      for(const ink of inks) {
+        assert(paint.includes(`${ink}:${roles[ink]}!important;`));
+        assert(wcag(roles[ink],roles[surface])>=4.5,`${appearance}: ${ink} on ${surface}`);
+      }
+    }
+    assert.notEqual(roles['--surface-message-raised'],roles['--surface-message-raised-hover']);
+    assert.notEqual(roles['--surface-message-raised'],roles['--surface-popover']);
+    assert.equal(new Set(['','-hover','-pressed'].map(state=>roles[`--affordance-toast${state}`])).size,3);
+    live.dispose();app.dispose();
+  }
+});
+
 test('compiled presence and activity roles retain semantic families through rotation and neutral choices',()=>{
   const h=host(),app=h.boot(),api=app.services.get('chroma'),base=api.getLook();
   let states=0,tints=0;

@@ -3,14 +3,17 @@
 export function mapRoles({surfaces:s, inks:i, borders:b, signals:g, categorical:q}) {
   const out = {};
   const put = (value, names) => names.split(" ").forEach(name => { out[`--${name}`] = value; });
-  put(s.base, "bg-app surface-base bg-glass-primary");
+  put(s.base, "bg-app surface-base bg-glass-primary surface-inset-subtle");
   put(s.panel, "surface-panel surface-composer bg-panel surface-message");
-  put(s.sheetCard, "surface-sheet-card");
+  put(s.sheetCard, "surface-sheet-card surface-message-raised");
   put(s.popover, "surface-popover surface-elevated-glass bg-float bg-glass-secondary affordance-navigation-quiet");
   put(s.inset, "surface-inset");
   put(s.hover, "bg-glass-primary-hover bg-glass-secondary-hover affordance-subtle affordance-backdrop-hover affordance-row-hover affordance-chrome affordance-panel-hover affordance-floating-control affordance-reaction surface-message-hover");
+  put(s.hover, "surface-message-raised-hover affordance-toast");
   put(s.pressed, "affordance-backdrop-pressed affordance-subtle-pressed affordance-floating-control-pressed");
+  put(s.pressed, "affordance-toast-pressed");
   put(s.selected, "affordance-subtle-hover affordance-chrome-hover affordance-floating-hover affordance-floating-control-hover");
+  put(s.selected, "affordance-toast-hover");
   put(s.controlSelected, "bg-chrome-selected affordance-selected surface-control-selected affordance-popover-selected affordance-floating-selected");
   put(s.selected, "surface-navigation-selected affordance-navigation-selected surface-row-selected-detail affordance-accent affordance-mention");
   put(s.hover, "affordance-sidebar-hover");
@@ -34,9 +37,10 @@ export function mapRoles({surfaces:s, inks:i, borders:b, signals:g, categorical:
   put(s.hover, "affordance-link-hover");
   put(i.link, "affordance-prominent-mark");
   put(i.onSelected, "text-navigation-selected text-row-selected text-row-selected-detail text-control-selected text-sidebar-hover text-sidebar-selected text-mention");
+  put(i.onSelected, "text-reaction-self");
   put(i.selectedSubtle, "text-row-selected-subtle");
   put(i.selectedMetadata, "text-row-selected-metadata");
-  put(i.onOwn, "text-message-own text-mention-own");
+  put(i.onOwn, "text-message-own text-mention-own text-reaction-self-own");
   put(i.linkOwn, "text-message-link-own");
   put(i.ownMetadata, "text-metadata-own icon-subtle-own");
   put(i.onProminent, "text-on-prominent text-on-accent text-on-selection text-on-selection-own text-mention-self");
